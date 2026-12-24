@@ -1,18 +1,12 @@
-
-<?php
+<?php 
 declare(strict_types=1);
-
 require __DIR__ . "/includes/functions.php";
-
 $pageTitle = "Arrays";
 require __DIR__ . "/includes/header.php";
 ?>
-
 <h2>Array practice</h2>
 
 <?php
-// 1. INDEXED ARRAYS
-
 $days = ["Mon", "Tue", "Wed"];
 $days[] = "Thu";
 array_push($days, "Fri");
@@ -21,7 +15,6 @@ $last = array_pop($days);
 ?>
 
 <h3>1. Indexed arrays</h3>
-
 <p>
 Items: <?= implode(", ", $days) ?>
 · count <?= count($days) ?>
