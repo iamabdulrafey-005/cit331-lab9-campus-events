@@ -30,14 +30,33 @@ Post-Redirect-Get redirects a successful POST request to a GET page. It prevents
 
 filter_var() with FILTER_VALIDATE_INT validates seats. It returns false for "ten".
 
-3. How is the date validated (two checks)?
+4. Which array functions calculate the statistics?
+array_filter(), array_column(), array_sum() and array_count_values().
 
-First, DateTimeImmutable checks whether it is a real date in YYYY-MM-DD format. Second, it checks that the date is not in the past.
 
-4. What was the message when I changed the category value in DevTools?
 
-Choose a category from the list.
+## Task 5: delete and export
 
-5. Where should text be escaped: when it is saved or when it is printed? Why?
+| Address | Status code | What the page shows |
+|---|---:|---|
+| events.php | 200 | Events list |
+| delete.php directly | 405 | Method Not Allowed |
+| nonexistent.php | 404 | Not Found |
+| data/events.json | 403 | Forbidden |
+| export.php | 200 | CSV download |
 
-Text should be escaped when printed. This prevents HTML and JavaScript from running in the browser while keeping the original data unchanged.
+1. Why must delete use POST?
+
+Delete must use POST because it changes data. A GET link could be followed automatically by browsers, crawlers or malicious pages.
+
+2. What do the two headers in export.php do?
+
+Content-Type tells the browser that the response is CSV. Content-Disposition tells the browser to download it as a file.
+
+3. Why does delete.php use basename() before unlink()?
+
+basename() removes directory paths and helps prevent someone from deleting files outside the uploads folder.
+
+4. What does fputcsv do for a value that contains a comma?
+
+It correctly places the value inside a CSV field so the comma does not split it into separate columns.
