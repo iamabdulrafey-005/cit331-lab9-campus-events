@@ -20,24 +20,15 @@ Both store multiple records containing key-value pairs. JSON objects can be deco
 
 
 
-## Task 3: list
+## Task 4: add
 
-| Address | Events shown |
-|---|---:|
-| category=Workshop | 2 |
-| when=upcoming | 4 |
-| when=past | 2 |
-| q=lab | 3 |
-| category=Talk&when=past | 0 |
+1. What is Post-Redirect-Get and which problem does it solve?
 
-1. What does use ($category, $when, $q, $today) do in the filter function?
-It allows the function to access variables declared outside the function.
+Post-Redirect-Get redirects a successful POST request to a GET page. It prevents duplicate form submissions when the user refreshes the page.
 
-2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work?
-Because the date format is YYYY-MM-DD. This format sorts correctly alphabetically and chronologically.
+2. Which function validated the seats? What does it return for "ten"?
 
-3. Why are the flash messages looked up in an array instead of printed?
-To allow only approved messages and prevent XSS attacks.
+filter_var() with FILTER_VALIDATE_INT validates seats. It returns false for "ten".
 
 4. Which array functions calculate the statistics?
 array_filter(), array_column(), array_sum() and array_count_values().
