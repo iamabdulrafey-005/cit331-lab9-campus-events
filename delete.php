@@ -1,4 +1,3 @@
-
 <?php
 declare(strict_types=1);
 
@@ -23,10 +22,9 @@ if ($event === null) {
     redirect("events.php?msg=notfound");
 }
 
-// Remove poster file too, if one exists
+// Remove poster file as well, if there is one. basename() blocks path tricks.
 if (!empty($event["poster"])) {
     $file = __DIR__ . "/uploads/" . basename((string) $event["poster"]);
-
     if (is_file($file)) {
         unlink($file);
     }
@@ -39,5 +37,4 @@ $events = array_filter(
 );
 
 saveEvents($events);
-
 redirect("events.php?msg=deleted");

@@ -1,5 +1,5 @@
-
 <?php
+// Template: the page that includes this file sets $pageTitle first.
 $pageTitle = $pageTitle ?? "Campus Events";
 $current = basename($_SERVER["SCRIPT_NAME"]);
 
@@ -10,7 +10,6 @@ $nav = [
     "live.html" => "Live (fetch)",
 ];
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,10 +25,7 @@ $nav = [
 
     <nav>
         <?php foreach ($nav as $file => $label): ?>
-            <a href="<?= $file ?>"
-               <?= $file === $current ? 'class="active"' : '' ?>>
-                <?= htmlspecialchars($label) ?>
-            </a>
+            <a href="<?= $file ?>"<?= $file === $current ? ' class="active"' : '' ?>><?= htmlspecialchars($label) ?></a>
         <?php endforeach; ?>
     </nav>
 </header>
