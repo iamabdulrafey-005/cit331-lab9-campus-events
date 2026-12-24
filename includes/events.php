@@ -9,7 +9,6 @@ const CATEGORIES = ["Workshop", "Talk", "Competition", "Social"];
 
 $events = loadEvents();
 
-// Read and whitelist the query string
 $category = in_array($_GET["category"] ?? "", CATEGORIES, true)
     ? $_GET["category"]
     : "";
@@ -21,7 +20,6 @@ $when = in_array($_GET["when"] ?? "", ["upcoming", "past"], true)
 $q = trim((string) ($_GET["q"] ?? ""));
 $today = date("Y-m-d");
 
-// Filter and sort events
 $shown = array_filter(
     $events,
     function (array $ev) use ($category, $when, $q, $today): bool {
@@ -48,17 +46,14 @@ $shown = array_filter(
 
 usort($shown, fn (array $a, array $b) => $a["date"] <=> $b["date"]);
 
-// Statistics on all events
 $upcoming = array_filter(
     $events,
     fn (array $ev) => $ev["date"] >= $today
 );
 
 $totalSeats = array_sum(array_column($events, "seats"));
-
 $perCategory = array_count_values(array_column($events, "category"));
 
-// Safe flash messages
 $messages = [
     "added" => "The event was added.",
     "deleted" => "The event was deleted.",
@@ -164,7 +159,7 @@ require __DIR__ . "/includes/header.php";
         <th>Date</th>
         <th>Place</th>
         <th>Seats</th>
-        <th></th>
+        <th>Action</th>
     </tr>
 
     <?php foreach ($shown as $ev): ?>
@@ -188,7 +183,17 @@ require __DIR__ . "/includes/header.php";
 
             <td><?= (int) $ev["seats"] ?></td>
 
-            <td><!-- DELETE --></td>
+            <!-- DELETE BUTTON ADDED -->
+            <td>
+                <form method="post" action="delete.php"
+                      onsubmit="return confirm('Are you sure you want to delete this event?');">
+
+                    <input type="hidden" name="id"
+                           value="<?= (int) $ev["id"] ?>">
+
+                    <button type="submit" class="danger">Delete</button>
+                </form>
+            </td>
 
         </tr>
     <?php endforeach; ?>
