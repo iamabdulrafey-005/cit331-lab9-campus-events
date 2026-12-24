@@ -17,3 +17,27 @@ usort() needs a comparison function. The spaceship operator (<=>) returns -1, 0 
 
 ### 5. Why is an array of records the same shape as JSON?
 Both store multiple records containing key-value pairs. JSON objects can be decoded into associative arrays in PHP.
+
+
+
+## Task 4: add
+
+1. What is Post-Redirect-Get and which problem does it solve?
+
+Post-Redirect-Get redirects a successful POST request to a GET page. It prevents duplicate form submissions when the user refreshes the page.
+
+2. Which function validated the seats? What does it return for "ten"?
+
+filter_var() with FILTER_VALIDATE_INT validates seats. It returns false for "ten".
+
+3. How is the date validated (two checks)?
+
+First, DateTimeImmutable checks whether it is a real date in YYYY-MM-DD format. Second, it checks that the date is not in the past.
+
+4. What was the message when I changed the category value in DevTools?
+
+Choose a category from the list.
+
+5. Where should text be escaped: when it is saved or when it is printed? Why?
+
+Text should be escaped when printed. This prevents HTML and JavaScript from running in the browser while keeping the original data unchanged.
